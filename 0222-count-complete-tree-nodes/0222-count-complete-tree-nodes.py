@@ -6,36 +6,36 @@
 #         self.right = right
 class Solution:
     def countNodes(self, root: TreeNode | None) -> int:
-        
+
         if not root:
             return 0
 
-        lh = self.findHeightLeft(root)
-        rh = self.findHeightRight(root)
+
+        lh = self.leftheight(root)
+        rh = self.rightheight(root)
 
         if lh == rh:
-            return (1 << lh) - 1
+            return (1<<lh) -1
 
-        return 1 + self.countNodes(root.left) + self.countNodes(root.right)
+        return 1 + self.countNodes(root.left)+  self.countNodes(root.right)     
 
 
-    def findHeightLeft(self, root):
-
+    def leftheight(self,root):
         height = 0
-
         while root:
-            height += 1
+            height+=1
             root = root.left
-
         return height
 
+            
+    
 
-    def findHeightRight(self, root):
+    def rightheight(self,root):
 
         height = 0
-
         while root:
-            height += 1
+            height +=1
             root = root.right
 
         return height
+            
