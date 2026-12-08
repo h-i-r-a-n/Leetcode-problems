@@ -25,7 +25,4 @@ class Solution:
         return arr[k-1]
 
 
-
-
-
         
